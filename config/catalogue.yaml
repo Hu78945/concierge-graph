@@ -1,0 +1,14 @@
+# Bump `version` on any price or allowance change: it is part of every tool-cache key.
+version: 2026.11.1
+currency: USD
+plans:
+  - {id: basic-5, name: Basic 5, price_usd: 10, data_gb: 5, days: 30}
+  - {id: plus-15, name: Plus 15, price_usd: 20, data_gb: 15, days: 30}
+  - {id: max-40, name: Max 40, price_usd: 35, data_gb: 40, days: 30}
+  - {id: travel-10, name: Travel 10, price_usd: 25, data_gb: 10, days: 15}
+rewards:
+  points_per_usd_topped_up: 10
+  usd_per_100_points: 1
+  min_redeem_points: 500
+top_up:
+  min_usd: 5

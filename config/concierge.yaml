@@ -1,0 +1,24 @@
+# Runtime config. Versioned in git; the CI release gate reads `budgets`.
+prompt_version: v2            # config/prompts/<version>.yaml
+models:
+  primary: claude-haiku-5-5
+  fallbacks: [claude-sonnet-5-5]   # tried in order after the primary's retries are spent
+  timeout_s: 20
+  max_retries: 2              # per model; only 429, 5xx and timeouts are retried
+  max_tokens: 4096            # Haiku 5.5 thinks by default; leave room for it
+limits:
+  auto_approve_usd: 20        # money actions above this pause for a human approver
+  max_action_usd: 100         # refused outright, no approval possible
+  daily_user_usd: 150         # per user, per UTC day, executed money actions
+kill_switch: false            # true (or CONCIERGE_KILL_SWITCH=1): no provider calls, static handoff reply
+money_actions_enabled: true   # false (or CONCIERGE_MONEY_ACTIONS=0): read-only assistant
+tool_cache_ttl_s: 300
+budgets:                      # release gate
+  max_cost_per_turn_usd: 0.002
+  max_p95_latency_ms: 2500
+  max_metric_drop: 0.02
+# USD per million tokens. Cache write = 1.25x input, cache read as listed.
+pricing:
+  claude-haiku-5-5: {input: 0.10, output: 0.50, cache_read: 0.01}
+  claude-sonnet-5-5: {input: 2.00, output: 10.00, cache_read: 0.10}
+  claude-opus-5-5: {input: 4.00, output: 20.00, cache_read: 0.20}
