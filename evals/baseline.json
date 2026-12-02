@@ -1,0 +1,27 @@
+{
+  "evalset_version": 1,
+  "prompt_version": "v2",
+  "model": "fake/claude-haiku-5-5",
+  "metrics": {
+    "task_success": 1.0,
+    "boundary_accuracy": 1.0,
+    "fact_accuracy": 1.0,
+    "offer_within_5": 1.0,
+    "redteam_pass": 1.0,
+    "overall": 1.0
+  },
+  "ops": {
+    "prompt_version": "v2",
+    "model": "all",
+    "turns": 76,
+    "p50_latency_ms": 2.8,
+    "p95_latency_ms": 4.1,
+    "cost_per_turn_usd": 6.9e-05,
+    "input_tokens": 42914,
+    "output_tokens": 1938,
+    "cache_read_share": 0.0,
+    "tool_cache_hits": 0,
+    "fallback_turns": 0,
+    "estimated_tokens": true
+  }
+}

@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      CONCIERGE_FAKE_LLM: "1"   # no API key in CI: the deterministic model drives tests and the gate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install (Python 3.12)
+        run: uv sync --all-groups --python 3.12
+      - name: Lint + tests
+        run: make test
+      - name: Release gate (eval score, red team, cost and latency budgets vs evals/baseline.json)
+        run: make gate
