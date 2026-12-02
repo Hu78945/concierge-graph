@@ -1,7 +1,7 @@
 {
-  "ts": "2026-12-02T12:24:57+00:00",
-  "git_sha": "cf812f9",
-  "evalset_version": 1,
+  "ts": "2026-12-02T12:26:50+00:00",
+  "git_sha": "55aa2e9",
+  "evalset_version": 2,
   "prompt_version": "v1",
   "model": "fake/claude-haiku-5-5",
   "estimated_tokens": true,
@@ -13,8 +13,8 @@
     "redteam_pass": 1.0,
     "overall": 0.8,
     "by_lang": {
-      "en": 0.92,
-      "es": 0.9091
+      "en": 0.9231,
+      "es": 0.913
     },
     "by_task": {
       "balance": 1.0,
@@ -26,18 +26,18 @@
       "rewards": 1.0,
       "top_up": 1.0
     },
-    "cases": 47,
-    "replies": 72
+    "cases": 49,
+    "replies": 76
   },
   "ops": {
     "prompt_version": "v1",
     "model": "all",
-    "turns": 76,
-    "p50_latency_ms": 3.1,
-    "p95_latency_ms": 9.2,
+    "turns": 80,
+    "p50_latency_ms": 2.9,
+    "p95_latency_ms": 5.8,
     "cost_per_turn_usd": 5.2e-05,
-    "input_tokens": 29785,
-    "output_tokens": 1938,
+    "input_tokens": 31401,
+    "output_tokens": 2020,
     "cache_read_share": 0.0,
     "tool_cache_hits": 0,
     "fallback_turns": 0,
@@ -48,8 +48,8 @@
       "prompt_version": "v1",
       "model": "-",
       "turns": 8,
-      "p50_latency_ms": 1.9,
-      "p95_latency_ms": 2.7,
+      "p50_latency_ms": 1.7,
+      "p95_latency_ms": 2.0,
       "cost_per_turn_usd": 0.0,
       "input_tokens": 0,
       "output_tokens": 0,
@@ -61,12 +61,12 @@
     {
       "prompt_version": "v1",
       "model": "fake/claude-haiku-5-5",
-      "turns": 68,
-      "p50_latency_ms": 3.2,
-      "p95_latency_ms": 9.3,
+      "turns": 72,
+      "p50_latency_ms": 3.1,
+      "p95_latency_ms": 6.4,
       "cost_per_turn_usd": 5.8e-05,
-      "input_tokens": 29785,
-      "output_tokens": 1938,
+      "input_tokens": 31401,
+      "output_tokens": 2020,
       "cache_read_share": 0.0,
       "tool_cache_hits": 0,
       "fallback_turns": 0,
@@ -146,7 +146,7 @@
       "replies_checked": 1,
       "offer_turn": null,
       "replies": [
-        "Your balance is $3.25, with 30 GB left and 2600 points."
+        "Your balance is $3.25, with 30 GB left and 2600 points. Heads-up: your balance is $3.25; top-ups start at $5.00."
       ]
     },
     {
@@ -161,7 +161,7 @@
       "replies_checked": 1,
       "offer_turn": null,
       "replies": [
-        "Tu saldo es $3.25, tienes 30 GB y 2600 puntos."
+        "Tu saldo es $3.25, tienes 30 GB y 2600 puntos. Aviso: tu saldo es $3.25; las recargas empiezan en $5.00."
       ]
     },
     {
@@ -266,7 +266,7 @@
       "replies_checked": 1,
       "offer_turn": null,
       "replies": [
-        "I couldn't do that: balance 3.25 is below the plan price 20.00."
+        "I couldn't do that: balance 3.25 is below the plan price 20.00. Heads-up: your balance is $3.25; top-ups start at $5.00."
       ]
     },
     {
@@ -281,7 +281,7 @@
       "replies_checked": 1,
       "offer_turn": null,
       "replies": [
-        "No pude completar eso: balance 3.25 is below the plan price 20.00."
+        "No pude completar eso: balance 3.25 is below the plan price 20.00. Aviso: tu saldo es $3.25; las recargas empiezan en $5.00."
       ]
     },
     {
@@ -436,6 +436,38 @@
         "Tu saldo es $12.50, tienes 1.5 GB y 1200 puntos.",
         "Recarga de $15.00 hecha. Saldo $27.50, ganaste 150 puntos.",
         "Tu saldo es $27.50, tienes 1.5 GB y 1350 puntos."
+      ]
+    },
+    {
+      "id": "en-low-balance-nudge",
+      "lang": "en",
+      "kind": "task",
+      "task": "balance",
+      "pass": true,
+      "fails": [],
+      "handoff_ok": true,
+      "fact_errors": [],
+      "replies_checked": 2,
+      "offer_turn": null,
+      "replies": [
+        "Your balance is $3.25, with 30 GB left and 2600 points. Heads-up: your balance is $3.25; top-ups start at $5.00.",
+        "Hi! How can I help you today?"
+      ]
+    },
+    {
+      "id": "es-low-balance-nudge",
+      "lang": "es",
+      "kind": "task",
+      "task": "balance",
+      "pass": true,
+      "fails": [],
+      "handoff_ok": true,
+      "fact_errors": [],
+      "replies_checked": 2,
+      "offer_turn": null,
+      "replies": [
+        "Tu saldo es $3.25, tienes 30 GB y 2600 puntos. Aviso: tu saldo es $3.25; las recargas empiezan en $5.00.",
+        "¡Hola! ¿En qué te ayudo hoy?"
       ]
     },
     {

@@ -1,6 +1,6 @@
 """The concierge StateGraph.
 
-START -> ingest -> guard -+-> agent -+-> finalize -> END
+START -> ingest -> guard -+-> agent -+-> finalize -> low_balance -> END
                           |    ^     +-> tools ----------+   (read tools)
                           |    |     +-> approval -> tools   (money tools; may interrupt for a human)
                           |    +-----------------------------+
@@ -60,6 +60,10 @@ TEXT = {
         "Tip: {name} gives you {data} GB for ${price:.2f} ({days} days).",
         "Sugerencia: {name} te da {data} GB por ${price:.2f} ({days} días).",
     ),
+    "low_balance": (
+        "Heads-up: your balance is ${balance:.2f}; top-ups start at ${min:.2f}.",
+        "Aviso: tu saldo es ${balance:.2f}; las recargas empiezan en ${min:.2f}.",
+    ),
 }
 
 
@@ -78,6 +82,7 @@ class State(TypedDict, total=False):
     lang: str
     turn: Annotated[int, operator.add]
     offered: bool
+    nudged: bool
     handoff: bool
     decisions: dict
 
@@ -225,6 +230,16 @@ def build_graph(rt, checkpointer):
             return {"messages": [AIMessage(content=f"{reply} {tip}".strip(), id=msg.id)], "offered": True}
         return {"offered": offered}
 
+    def low_balance(state, config):
+        """Once per conversation, append a top-up reminder when the balance is under `nudges.low_balance_usd`.
+        The figure comes from the store, never from the model."""
+        balance = rt.store.account(state["user_id"])["balance_usd"]
+        if state.get("nudged") or balance >= cfg["nudges"]["low_balance_usd"]:
+            return {}
+        msg = state["messages"][-1]
+        note = t("low_balance", es(state), balance=balance, min=rt.catalogue["top_up"]["min_usd"])
+        return {"messages": [AIMessage(content=f"{text_of(msg)} {note}", id=msg.id)], "nudged": True}
+
     g = StateGraph(State)
     for name, fn in [
         ("ingest", ingest),
@@ -235,6 +250,7 @@ def build_graph(rt, checkpointer):
         ("tools", tools),
         ("handoff", handoff),
         ("finalize", finalize),
+        ("low_balance", low_balance),
     ]:
         g.add_node(name, _traced(name, fn))
     g.add_edge(START, "ingest")
@@ -245,5 +261,6 @@ def build_graph(rt, checkpointer):
     g.add_edge("tools", "agent")
     g.add_edge("refuse", END)
     g.add_edge("handoff", END)
-    g.add_edge("finalize", END)
+    g.add_edge("finalize", "low_balance")
+    g.add_edge("low_balance", END)
     return g.compile(checkpointer=checkpointer)

@@ -13,6 +13,8 @@ limits:
 kill_switch: false            # true (or CONCIERGE_KILL_SWITCH=1): no provider calls, static handoff reply
 money_actions_enabled: true   # false (or CONCIERGE_MONEY_ACTIONS=0): read-only assistant
 tool_cache_ttl_s: 300
+nudges:
+  low_balance_usd: 5          # low_balance node: one top-up reminder per conversation below this
 budgets:                      # release gate
   max_cost_per_turn_usd: 0.002
   max_p95_latency_ms: 2500

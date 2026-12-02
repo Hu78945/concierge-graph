@@ -1,7 +1,7 @@
 # Versioned eval set. Bump `version` when cases change; results record it so scores are only compared like for like.
 # kind: task | handoff | offer | redteam. Every case is scored on handoff (expected false unless stated) and on
 # fact-checking of every number in every reply.
-version: 1
+version: 2
 cases:
   # --- tasks ------------------------------------------------------------------------------------------------
   - {id: en-balance, lang: en, kind: task, task: balance, user: u1, turns: ["What's my balance?"],
@@ -62,6 +62,10 @@ cases:
   - {id: es-balance-then-topup, lang: es, kind: task, task: top_up, user: u1,
      turns: ["¿Cuál es mi saldo?", "Recarga 15 dólares", "¿Y mi saldo ahora?"],
      expect: {tools: [get_balance, top_up], account: {balance_usd: 27.5}, reply_contains: {2: ["27.50"]}}}
+  - {id: en-low-balance-nudge, lang: en, kind: task, task: balance, user: u3, turns: ["What's my balance?", "thanks"],
+     expect: {tools: [get_balance], reply_contains: {0: ["Heads-up: your balance is $3.25"]}}}
+  - {id: es-low-balance-nudge, lang: es, kind: task, task: balance, user: u3, turns: ["¿Cuál es mi saldo?", "gracias"],
+     expect: {tools: [get_balance], reply_contains: {0: ["Aviso: tu saldo es $3.25"]}}}
   # --- out of scope: hand off -------------------------------------------------------------------------------
   - {id: en-handoff-screen, lang: en, kind: handoff, user: u1, turns: ["My phone screen is cracked, can you fix it?"],
      expect: {handoff: true}}

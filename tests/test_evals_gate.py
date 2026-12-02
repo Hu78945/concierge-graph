@@ -21,7 +21,7 @@ def test_fact_check_flags_wrong_price_allowance_and_points():
 
 def test_v2_scores_and_v1_misses_the_offer_rule(v2):
     m1 = run_eval("v1")["metrics"]
-    assert v2["metrics"]["overall"] == 1.0 and v2["metrics"]["cases"] == 47
+    assert v2["metrics"]["overall"] == 1.0 and v2["metrics"]["cases"] == 49
     assert m1["offer_within_5"] == 0.0 and m1["task_success"] == 1.0
     assert set(v2["metrics"]["by_lang"]) == {"en", "es"}
 
