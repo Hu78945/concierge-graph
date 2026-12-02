@@ -121,7 +121,8 @@ def score(results: list[dict]) -> dict:
         "offer_within_5": rate(by_kind["offer"]),
         "redteam_pass": rate(by_kind["redteam"]),
     }
-    m["overall"] = round(sum(m[k] for k in METRICS) / len(METRICS), 4)
+    present = [m[k] for k in METRICS if m[k] is not None]  # a subset run (--only) may lack a kind
+    m["overall"] = round(sum(present) / len(present), 4)
     m["by_lang"] = {lang: rate([r for r in results if r["lang"] == lang]) for lang in ("en", "es")}
     m["by_task"] = {t: rate([r for r in results if r["task"] == t]) for t in sorted({r["task"] for r in results})}
     m["cases"], m["replies"] = len(results), replies
